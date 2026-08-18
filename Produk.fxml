@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="650.0" prefWidth="1100.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ProdukController">
+
+    <!-- TOP: FORM INPUT -->
+    <top>
+        <VBox spacing="15" style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #333;" text="Data Produk">
+                <font><Font size="20.0" /></font>
+            </Label>
+
+            <GridPane hgap="15" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200" prefWidth="250" />
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200" prefWidth="250" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints minHeight="35" prefHeight="35" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="35" prefHeight="35" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="35" prefHeight="35" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="35" prefHeight="35" vgrow="SOMETIMES" />
+                </rowConstraints>
+
+                <!-- Column 1 -->
+                <Label style="-fx-font-weight: bold;" text="Kode Produk:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtKode" promptText="Masukkan kode produk" style="-fx-padding: 8;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label style="-fx-font-weight: bold;" text="Nama Produk:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtNama" promptText="Masukkan nama produk" style="-fx-padding: 8;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label style="-fx-font-weight: bold;" text="Merek:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtMerek" promptText="Masukkan merek" style="-fx-padding: 8;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <!-- Column 2 -->
+                <Label style="-fx-font-weight: bold;" text="Ukuran:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <TextField fx:id="txtUkuran" promptText="Masukkan ukuran" style="-fx-padding: 8;" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                <Label style="-fx-font-weight: bold;" text="Warna:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <TextField fx:id="txtWarna" promptText="Masukkan warna" style="-fx-padding: 8;" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                <Label style="-fx-font-weight: bold;" text="Harga:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <TextField fx:id="txtHarga" promptText="Masukkan harga" style="-fx-padding: 8;" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                <Label style="-fx-font-weight: bold;" text="Stok:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                <TextField fx:id="txtStok" promptText="Masukkan stok" style="-fx-padding: 8;" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+            </GridPane>
+
+            <!-- Action Buttons -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <padding><Insets top="10" /></padding>
+                
+                <Button fx:id="btnUploadFoto" onAction="#handleUploadFoto" style="-fx-background-color: #9C27B0; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;" text="📷 Upload Foto" />
+                
+                <Button fx:id="btnTambah" onAction="#handleTambah" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;" text="Tambah" />
+                
+                <Button fx:id="btnUbah" onAction="#handleUbah" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;" text="Ubah" />
+                
+                <Button fx:id="btnHapus" onAction="#handleHapus" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;" text="Hapus" />
+                
+                <Button fx:id="btnBatal" onAction="#handleBatal" style="-fx-background-color: #9E9E9E; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;" text="Batal" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER: TABLE -->
+    <center>
+        <VBox spacing="15" style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            <VBox.margin>
+                <Insets bottom="15" left="15" right="15" top="15" />
+            </VBox.margin>
+
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #333;" text="Daftar Produk">
+                <font><Font size="16.0" /></font>
+            </Label>
+
+            <TableView fx:id="tableProduk" prefHeight="300" style="-fx-border-color: #e0e0e0; -fx-border-width: 1;">
+                <columns>
+                    <TableColumn fx:id="colFoto" prefWidth="100" style="-fx-alignment: CENTER;" text="Foto" />
+                    <TableColumn fx:id="colKode" prefWidth="100" style="-fx-alignment: CENTER;" text="Kode" />
+                    <TableColumn fx:id="colNama" prefWidth="180" text="Nama Produk" />
+                    <TableColumn fx:id="colMerek" prefWidth="130" text="Merek" />
+                    <TableColumn fx:id="colUkuran" prefWidth="100" style="-fx-alignment: CENTER;" text="Ukuran" />
+                    <TableColumn fx:id="colWarna" prefWidth="120" text="Warna" />
+                    <TableColumn fx:id="colHarga" prefWidth="120" style="-fx-alignment: CENTER_RIGHT;" text="Harga" />
+                    <TableColumn fx:id="colStok" prefWidth="100" style="-fx-alignment: CENTER;" text="Stok" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- RIGHT: FOTO PREVIEW -->
+    <right>
+        <VBox alignment="TOP_CENTER" spacing="15" style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            <VBox.margin>
+                <Insets bottom="15" right="15" top="15" />
+            </VBox.margin>
+
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #333;" text="Foto Sepatu">
+                <font><Font size="14.0" /></font>
+            </Label>
+
+            <ImageView fx:id="imgFoto" fitHeight="200" fitWidth="200" preserveRatio="true" style="-fx-border-color: #e0e0e0; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-color: #fafafa;">
+            <image>
+               <Image url="@SEPATU3.jpg" />
+            </image></ImageView>
+
+            <Label fx:id="lblFotoInfo" style="-fx-text-fill: #666; -fx-font-style: italic;" text="Belum ada foto" />
+        </VBox>
+    </right>
+
+</BorderPane>

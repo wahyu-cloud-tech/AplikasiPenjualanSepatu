@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="689.0" prefWidth="658.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="controller.TransaksiController">
+
+    <!-- TOP -->
+    <top>
+        <VBox prefHeight="216.0" prefWidth="850.0" spacing="10">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="FORM TRANSAKSI" />
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120" />
+                    <ColumnConstraints minWidth="200" />
+                    <ColumnConstraints minWidth="120" />
+                    <ColumnConstraints minWidth="200" />
+                </columnConstraints>
+
+                <children>
+                    <Label text="Tanggal" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <DatePicker fx:id="dpTanggal" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Nama Pelanggan" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="txtNamaPelanggan" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Produk" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <ComboBox fx:id="cbProduk" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Harga" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                    <TextField fx:id="txtHarga" editable="false" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                    <Label text="Jumlah" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                    <TextField fx:id="txtJumlah" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                </children>
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button fx:id="btnTambahItem" onAction="#handleTambahItem" text="Tambah Item" />
+                <Button fx:id="btnHapusItem" onAction="#handleHapusItem" text="Hapus Item" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <VBox prefHeight="195.0" prefWidth="831.0" spacing="10">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="KERANJANG" />
+
+            <TableView fx:id="tableKeranjang" prefHeight="44.0" prefWidth="650.0">
+                <columns>
+                    <TableColumn fx:id="colNamaBarang" prefWidth="200" text="Nama Barang" />
+                    <TableColumn fx:id="colHarga" prefWidth="120" text="Harga" />
+                    <TableColumn fx:id="colJumlah" prefWidth="173.5999755859375" text="Jumlah" />
+                    <TableColumn fx:id="colSubtotal" prefWidth="176.00006103515625" text="Subtotal" />
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER_RIGHT" prefHeight="27.0" prefWidth="697.0" spacing="10">
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Total:" />
+                <Label fx:id="lblTotal" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Rp 0" />
+            </HBox>
+
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Button fx:id="btnProses" onAction="#handleProses" text="Proses" />
+                <Button fx:id="btnBatal" onAction="#handleBatal" text="Batal" />
+                <Button fx:id="btnRefresh" onAction="#handleRefresh" text="Refresh" />
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- BOTTOM -->
+    <bottom>
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="RIWAYAT TRANSAKSI" />
+
+            <TableView fx:id="tableTransaksi" prefHeight="200" prefWidth="760.0">
+                <columns>
+                    <TableColumn fx:id="colId" prefWidth="86.4000244140625" text="ID" />
+                    <TableColumn fx:id="colTanggal" prefWidth="165.5999755859375" text="Tanggal" />
+                    <TableColumn fx:id="colPelanggan" prefWidth="236.0" text="Pelanggan" />
+                    <TableColumn fx:id="colTotalTransaksi" prefWidth="183.20001220703125" text="Total" />
+                </columns>
+            </TableView>
+        </VBox>
+    </bottom>
+
+</BorderPane>

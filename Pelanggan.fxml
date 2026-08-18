@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="600.0" prefWidth="900.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PelangganController">
+
+    <!-- FORM INPUT SECTION -->
+    <top>
+        <VBox spacing="15" style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+
+            <!-- Header -->
+            <Label style="-fx-font-weight: bold; -fx-text-fill: #333;" text="Data Pelanggan">
+                <font>
+                    <Font size="20.0" />
+                </font>
+            </Label>
+
+            <!-- Form Grid -->
+            <GridPane hgap="15" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200" prefWidth="250" />
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200" prefWidth="250" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints minHeight="35" prefHeight="35" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="80" prefHeight="80" vgrow="SOMETIMES" />
+                </rowConstraints>
+
+                <!-- Row 1 -->
+                <Label style="-fx-font-weight: bold;" text="ID Pelanggan:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtId" promptText="Masukkan ID pelanggan" style="-fx-padding: 8;" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label style="-fx-font-weight: bold;" text="No. Telepon:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <TextField fx:id="txtTelp" promptText="Masukkan nomor telepon" style="-fx-padding: 8;" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                <!-- Row 2 -->
+                <Label style="-fx-font-weight: bold;" text="Nama:" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                    <GridPane.margin>
+                        <Insets top="8" />
+                    </GridPane.margin>
+                </Label>
+                <TextField fx:id="txtNama" promptText="Masukkan nama pelanggan" style="-fx-padding: 8;" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+
+                <Label style="-fx-font-weight: bold;" text="Alamat:" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.valignment="TOP">
+                    <GridPane.margin>
+                        <Insets top="8" />
+                    </GridPane.margin>
+                </Label>
+                <TextArea fx:id="txtAlamat" prefRowCount="3" promptText="Masukkan alamat lengkap" style="-fx-padding: 8;" wrapText="true" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            </GridPane>
+
+            <!-- Action Buttons -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <padding>
+                    <Insets top="10" />
+                </padding>
+                <Button onAction="#handleTambah" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;" text="Tambah" />
+                <Button onAction="#handleUbah" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;" text="Ubah" />
+                <Button onAction="#handleHapus" style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;" text="Hapus" />
+                <Button onAction="#handleBatal" style="-fx-background-color: #9E9E9E; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 25; -fx-cursor: hand;" text="Batal" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- TABLE SECTION -->
+    <center>
+        <VBox spacing="15" style="-fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+            <padding>
+                <Insets bottom="20" left="20" right="20" top="20" />
+            </padding>
+            <VBox.margin>
+                <Insets bottom="15" left="15" right="15" top="15" />
+            </VBox.margin>
+
+            <!-- Search Bar -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label style="-fx-font-weight: bold; -fx-text-fill: #333;" text="Daftar Pelanggan">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                </Label>
+                <HBox alignment="CENTER_RIGHT" spacing="10" HBox.hgrow="ALWAYS">
+                    <TextField fx:id="txtCari" prefWidth="250" promptText="Cari pelanggan..." style="-fx-padding: 8;" />
+                    <Button onAction="#handleCari" style="-fx-background-color: #667eea; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20; -fx-cursor: hand;" text="Cari" />
+                    <Button onAction="#handleRefresh" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20; -fx-cursor: hand;" text="Refresh" />
+                </HBox>
+            </HBox>
+
+            <!-- Table -->
+            <TableView fx:id="tablePelanggan" prefHeight="300" style="-fx-border-color: #e0e0e0; -fx-border-width: 1;">
+                <columns>
+                    <TableColumn fx:id="colId" prefWidth="120" style="-fx-alignment: CENTER;" text="ID Pelanggan" />
+                    <TableColumn fx:id="colNama" prefWidth="220" text="Nama Pelanggan" />
+                    <TableColumn fx:id="colTelp" prefWidth="180" style="-fx-alignment: CENTER;" text="No. Telepon" />
+                    <TableColumn fx:id="colAlamat" prefWidth="330" text="Alamat" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/20"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DetailTransaksiController">
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <!-- FORM INPUT -->
+            <GridPane hgap="10" vgap="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints minWidth="200"/>
+                </columnConstraints>
+
+                <Label text="ID Detail:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtIdDetail" editable="false"
+                           GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="ID Transaksi:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtIdTransaksi"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Nama Barang:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtNamaBarang"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Harga:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtHarga"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Jumlah:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextField fx:id="txtJumlah"
+                           GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <Label text="Subtotal:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <TextField fx:id="txtSubtotal" editable="false"
+                           GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+            </GridPane>
+
+            <!-- BUTTON BAR -->
+            <HBox spacing="10">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+
+                <Button text="Simpan" onAction="#handleSimpan"/>
+                <Button text="Edit" onAction="#handleEdit"/>
+                <Button text="Hapus" onAction="#handleHapus"/>
+                <Button text="Clear" onAction="#handleBersih"/>
+            </HBox>
+
+
+            <!-- TABLE -->
+            <TableView fx:id="tableDetail" prefHeight="350">
+                <columns>
+                    <TableColumn fx:id="colIdDetail" text="ID Detail" prefWidth="120"/>
+                    <TableColumn fx:id="colIdTransaksi" text="ID Transaksi" prefWidth="120"/>
+                    <TableColumn fx:id="colNamaBarang" text="Nama Barang" prefWidth="150"/>
+                    <TableColumn fx:id="colHarga" text="Harga" prefWidth="120"/>
+                    <TableColumn fx:id="colJumlah" text="Jumlah" prefWidth="80"/>
+                    <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+</BorderPane>

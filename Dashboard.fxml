@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="650" prefWidth="1000" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox spacing="12" style="-fx-background-color:#1976D2;">
+            <padding>
+                <Insets bottom="10" left="12" right="12" top="10" />
+            </padding>
+
+            <Label fx:id="lblWelcome" style="-fx-text-fill:white; -fx-font-size:18px; -fx-font-weight:bold;" text="APLIKASI SEPATU" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Label fx:id="lblUsername" style="-fx-text-fill:white; -fx-font-size:16px;" text="User" />
+
+            <Button fx:id="btnLogout" onAction="#handleLogout" text="Logout" />
+        </HBox>
+    </top>
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="200" spacing="8" style="-fx-background-color:#f0f0f0;">
+            <padding><Insets bottom="12" left="8" right="8" top="12" /></padding>
+
+            <Button fx:id="btnProduk" maxWidth="Infinity" onAction="#handleProduk" text="Produk" />
+            <Button fx:id="btnPelanggan" maxWidth="Infinity" onAction="#handlePelanggan" text="Pelanggan" />
+            <Button fx:id="btnTransaksi" maxWidth="Infinity" onAction="#handleTransaksi" text="Transaksi" />
+            <Button fx:id="btnDetailTransaksi" maxWidth="Infinity" onAction="#handleDetailTransaksi" text="Detail Transaksi" />
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <AnchorPane fx:id="contentPane">
+
+            <!-- AREA FOTO SEPATU -->
+            <ImageView fx:id="imgSepatu" fitHeight="600.0" fitWidth="800.0" layoutX="175.0" layoutY="1.0" pickOnBounds="true" preserveRatio="true" AnchorPane.rightAnchor="112.0">
+            <image>
+               <Image url="@SEPATU1.jpg" />
+            </image></ImageView>
+
+        </AnchorPane>
+    </center>
+
+</BorderPane>
